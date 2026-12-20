@@ -40,3 +40,18 @@ test('inspects private addon manifest without installing and rejects unsafe entr
   assert.deepEqual(result.manifest, manifest);
   assert.throws(() => inspectUnpackedExtension({ files: [{ path: '../manifest.json', data: encode(JSON.stringify(manifest)) }] }), /không an toàn/);
 });
+
+test('omits browser-store metadata without dropping extension locale files', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'webappmaker-extension-'));
+  try {
+    const extension = { files: [{ path: 'manifest.json', data: encode('{"manifest_version":3,"name":"QA"}') }, { path: '_metadata/verified_contents.json', data: encode('store metadata') }, { path: '_locales/en/messages.json', data: encode('{}') }] };
+    await writeUnpackedExtension(root, extension);
+    await assert.rejects(readFile(path.join(root, 'extensions', 'selected', '_metadata', 'verified_contents.json')), { code: 'ENOENT' });
+    assert.equal(await readFile(path.join(root, 'extensions', 'selected', '_locales', 'en', 'messages.json'), 'utf8'), '{}');
+  } finally { if (!path.resolve(root).startsWith(path.resolve(os.tmpdir()) + path.sep) || !path.basename(root).startsWith('webappmaker-extension-')) throw new Error('Unsafe cleanup'); await rm(root, { recursive: true, force: true }); }
+});
+
+test('resolves the localized name for private add-on compatibility checks', () => {
+  const extension = { files: [{ path: 'manifest.json', data: encode('{"manifest_version":3,"name":"__MSG_name__","default_locale":"en","version":"6.42.64"}') }, { path: '_locales/en/messages.json', data: encode('{"name":{"message":"IDM Integration Module"}}') }] };
+  assert.equal(inspectUnpackedExtension(extension).name, 'IDM Integration Module');
+});

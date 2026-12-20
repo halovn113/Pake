@@ -2,6 +2,7 @@ import path from 'node:path';
 import { lstat, mkdir, readFile, realpath, readdir, rename, unlink, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { readQuickSettings } from './quick-edit.mjs';
+import { assessAddon } from './addon-compatibility.mjs';
 const slotPattern = /^(?:selected|addon-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/;
 async function prepare(appsRoot, id) {
   await readQuickSettings({ appsRoot, id });
@@ -32,7 +33,7 @@ async function entries(runtime, group) {
       }
       if (name.startsWith('__MSG_')) name = slot === 'selected' ? 'Addon riêng' : `Addon ${slot.slice(6, 14)}`;
     }
-    items.push({ id: slot, name, version: typeof manifest.version === 'string' ? manifest.version : '', enabled: group === 'extensions' });
+    items.push({ id: slot, name, version: typeof manifest.version === 'string' ? manifest.version : '', enabled: group === 'extensions', compatibility: assessAddon(manifest, name) });
   }
   return items;
 }

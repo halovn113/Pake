@@ -42,7 +42,7 @@
 
 ## Product completion
 
-- [ ] Package WebAppEz as an independent desktop app with its runtime. The server now supports a separate absolute data root; the desktop shell, packaged dependencies, migration and installer build support are still needed.
+- [ ] Package WebAppEz as an independent desktop app with its runtime. The server supports a separate absolute data root and can import valid existing quick-app records without overwriting them; the desktop shell, packaged dependencies, migration of browser drafts/addons and installer build support are still needed.
 - [ ] Finish English localization and test small windows and high DPI. Expanded translations for manager dialogs, add-on compatibility warnings, profile cleanup and known backend errors; verify the full UI and remaining dynamic/OS errors in English, including small windows and high DPI.
 - [ ] Test app lifecycle and installer creation on Windows, including failure recovery.
 - [ ] Verify installer-build cancellation end-to-end on Windows with a dedicated build. The manager now requests termination of the build process tree and avoids registering cancelled results; temporary files are retained. A dedicated single-process termination smoke test passed, but a full process-tree build test is still needed.
@@ -51,7 +51,7 @@
 
 ## Addon compatibility and recovery
 
-- [ ] Inspect addon manifests before selection and flag known compatibility risks without running addon code; distinguish tested, risky, and untested versions. Library and scanned addons now warn about native messaging and the tested IDM version; private uploads are inspected before creation; verified-compatible results remain to be added.
+- [ ] Inspect addon manifests before selection and flag known compatibility risks without running addon code; distinguish tested, risky, and untested versions. Library, scanned, private and installed addons warn about known risks, including localized IDM names and browser-only features; verified-compatible results remain to be added. Manual imports omit store _metadata consistently with browser discovery; verify on real WebView2.
 - [ ] Offer a temporary launch without addons to recover from a broken app while preserving its settings and data.
 - [ ] Help users identify a problematic addon by enabling addons one at a time.
 ## Issues to investigate
@@ -70,3 +70,5 @@
 ## Retained profile cleanup
 
 - [ ] Verify the profile cleanup view on Windows with dedicated QA profiles, including registered apps, unknown records, inaccessible files, and confirmation/cancellation. Automated tests cover selection, changed state, deletion of a QA profile, and a directory link.
+
+- [ ] Investigate user test 2026-11-28: when reinstalling with retained profile and both IDM 6.42.64 and Return YouTube Dislike 4.0.5 selected, neither was visible; on a fresh profile IDM showed its own success popup but YouTube stayed black. App 867c252c-2a6b-4a38-a746-c4c300853385 contained both selected manifests. User then tested separately: IDM alone lost page content, while Return YouTube Dislike alone worked. Inspect actual WebView2 installation results and the IDM interaction; do not assume the popup verifies compatibility.

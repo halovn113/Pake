@@ -9,25 +9,404 @@
   <body>
     <div class="shell">
       <aside class="sidebar">
-        <div class="brand"><span class="brand-icon">W</span><div><strong>WebAppEz</strong><small>Không gian của bạn</small></div></div>
-        <nav aria-label="Điều hướng chính">
-          <button class="nav active" data-view="gallery"><span>▦</span> Khám phá</button>
-          <button class="nav" data-view="drafts"><span>▣</span> Bản nháp <b id="draft-count">0</b></button>
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6l3.5 12L12 8.5 16.5 18 20 6" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <strong>WebAppEz</strong>
+            <small>Không gian của bạn</small>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Điều hướng chính">
+          <button class="nav active" data-view="gallery" type="button">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </span>
+            <span class="nav-label">Khám phá</span>
+          </button>
+
+          <button class="nav" data-view="apps" type="button">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                <path d="M3 9h18" />
+                <circle cx="7" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                <circle cx="10" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="nav-label">Ứng dụng của tôi</span>
+            <b class="nav-count" id="apps-count">0</b>
+          </button>
+
+          <button class="nav" data-view="drafts" type="button">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6" />
+                <path d="M8 13h8" />
+                <path d="M8 17h5" />
+              </svg>
+            </span>
+            <span class="nav-label">Bản nháp</span>
+            <b class="nav-count" id="draft-count">0</b>
+          </button>
+
+          <button class="nav" data-view="addons" type="button">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19.4 13.5a2 2 0 1 0 0-3h-.9a1 1 0 0 1-1-1V7a2 2 0 0 0-2-2h-2.5a1 1 0 0 1-1-1v-.4a2 2 0 1 0-3 0V4a1 1 0 0 1-1 1H5.5a2 2 0 0 0-2 2v2.5a1 1 0 0 1-1 1H2a2 2 0 1 0 0 3h.5a1 1 0 0 1 1 1V17a2 2 0 0 0 2 2h2.5a1 1 0 0 1 1 1v.4a2 2 0 1 0 3 0V20a1 1 0 0 1 1-1h2.5a2 2 0 0 0 2-2v-2.5a1 1 0 0 1 1-1z" />
+              </svg>
+            </span>
+            <span class="nav-label">Addon</span>
+          </button>
+
+          <button class="nav" data-view="profiles" type="button">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="8" ry="3" />
+                <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+              </svg>
+            </span>
+            <span class="nav-label">Dữ liệu ứng dụng</span>
+          </button>
         </nav>
-        <div class="sidebar-note"><strong>Không giới hạn ý tưởng.</strong><p>Biến những trang web yêu thích thành không gian riêng của bạn.</p></div>
+
+        <div class="sidebar-note">
+          <div class="sidebar-status">
+            <span class="status-dot" id="runtime-dot"></span>
+            <span id="runtime-status-label">Sẵn sàng tạo app</span>
+          </div>
+          <strong>Không giới hạn ý tưởng.</strong>
+          <p>Biến những trang web yêu thích thành ứng dụng desktop gọn nhẹ của riêng bạn.</p>
+        </div>
       </aside>
-      <main>
-        <header class="topbar"><span>WORKSPACE / <b id="breadcrumb">KHÁM PHÁ</b></span><span class="preview-badge">BẢN XEM TRƯỚC</span></header>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="breadcrumb-prefix">WEBAPPEZ /</span>
+            <b id="breadcrumb">KHÁM PHÁ</b>
+          </div>
+          <div class="topbar-controls">
+            <span class="mode-badge" id="mode-badge">DESKTOP</span>
+            <button type="button" class="icon-btn" id="theme-toggle" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+              <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+            <select id="language-select" class="language-select" aria-label="Language / Ngôn ngữ">
+              <option value="vi">Tiếng Việt</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </header>
+
         <section id="gallery-view" class="view">
-          <div class="heading"><div><p class="eyebrow">CHÀO MỪNG BẠN</p><h1>Mọi thứ bạn yêu thích,<br /><em>ở một nơi.</em></h1><p>Chọn một trang web hoặc bắt đầu với địa chỉ của riêng bạn.</p></div><div class="heading-art" aria-hidden="true"><span>✳</span><span>◈</span><span>✦</span></div></div>
-          <form id="url-form" class="url-form"><span aria-hidden="true">↗</span><label class="sr-only" for="url-input">Địa chỉ trang web</label><input id="url-input" type="url" placeholder="Dán địa chỉ website, ví dụ https://example.com" required /><button class="primary" type="submit">Bắt đầu <span>→</span></button></form>
-          <div class="section-title"><div><p class="eyebrow">TÌM CẢM HỨNG</p><h2>Khám phá ứng dụng</h2></div><label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Tìm ứng dụng</span><input id="search" placeholder="Tìm ứng dụng..." type="search" /></label></div>
-          <div id="categories" class="categories" aria-label="Danh mục"></div><div id="gallery" class="gallery"></div><p id="gallery-empty" class="empty" hidden>Không tìm thấy ứng dụng phù hợp.</p>
+          <div class="hero">
+            <div class="hero-content">
+              <p class="eyebrow">CHÀO MỪNG BẠN</p>
+              <h1>Mọi thứ bạn yêu thích,<br /><em>ở một nơi.</em></h1>
+              <p class="hero-subtitle">Chọn một trang web phổ biến bên dưới hoặc dán địa chỉ bất kỳ để tạo ứng dụng desktop trong vài giây.</p>
+              <form id="url-form" class="url-form" novalidate>
+                <span class="url-form-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </span>
+                <label class="sr-only" for="url-input">Địa chỉ trang web</label>
+                <input id="url-input" type="text" inputmode="url" placeholder="Dán địa chỉ website, ví dụ youtube.com hoặc https://example.com" required />
+                <button class="primary" type="submit">Bắt đầu <span aria-hidden="true">→</span></button>
+              </form>
+            </div>
+          </div>
+
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">TÌM CẢM HỨNG</p>
+              <h2>Khám phá ứng dụng</h2>
+            </div>
+            <label class="search">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </span>
+              <span class="sr-only">Tìm ứng dụng</span>
+              <input id="search" placeholder="Tìm ứng dụng..." type="search" />
+            </label>
+          </div>
+          <div id="categories" class="categories" aria-label="Danh mục"></div>
+          <div id="gallery" class="gallery"></div>
+          <p id="gallery-empty" class="empty" hidden>Không tìm thấy ứng dụng phù hợp.</p>
         </section>
-        <section id="drafts-view" class="view" hidden><div class="page-title"><p class="eyebrow">KHÔNG GIAN CỦA BẠN</p><h1>Bản nháp</h1><p>Các cấu hình bạn đã lưu trên trình duyệt này.</p></div><div id="draft-list" class="draft-list"></div><p id="drafts-empty" class="empty" hidden>Chưa có bản nháp nào. Hãy chọn một ứng dụng để bắt đầu.</p></section>
-        <section id="editor-view" class="view" hidden><button id="back" class="back">← Quay lại</button><div class="page-title"><p class="eyebrow">CẤU HÌNH ỨNG DỤNG</p><h1 id="editor-title">Tạo ứng dụng</h1><p>Thiết lập thông tin và cửa sổ theo cách bạn muốn.</p></div><form id="editor" class="editor"><div class="form-card"><h2>Thông tin cơ bản</h2><p>Tên và địa chỉ của ứng dụng.</p><div class="fields"><label>Tên ứng dụng<input name="name" required maxlength="100" /></label><label>Địa chỉ website<input name="url" type="url" required /></label><label>Địa chỉ biểu tượng <span class="optional">Không bắt buộc</span><input name="icon" type="url" placeholder="https://..." /></label></div></div><div class="form-card"><h2>Cửa sổ</h2><p>Chọn kích thước mặc định khi ứng dụng mở.</p><div class="size-fields"><label>Chiều rộng<input name="width" type="number" min="1" max="10000" required /></label><label>Chiều cao<input name="height" type="number" min="1" max="10000" required /></label></div><label class="toggle"><span><strong>Luôn ở trên cùng</strong><small>Giữ cửa sổ phía trên các ứng dụng khác.</small></span><input name="alwaysOnTop" type="checkbox" /></label><label class="toggle"><span><strong>Chế độ riêng tư</strong><small>Không lưu cookie và phiên đăng nhập.</small></span><input name="incognito" type="checkbox" /></label><label class="toggle"><span><strong>Tìm trong trang</strong><small>Bật tìm kiếm bằng Ctrl+F.</small></span><input name="enableFind" type="checkbox" /></label></div><div class="notice"><strong>Đang trong giai đoạn phát triển</strong><p>Bạn có thể lưu bản nháp và tải cấu hình CLI. Chức năng build và quản lý ứng dụng đã cài chưa được kết nối.</p></div><div class="actions"><button type="button" class="secondary" id="export">Tải cấu hình</button><button type="submit" class="primary">Lưu bản nháp</button></div></form></section>
+
+        <section id="apps-view" class="view" hidden>
+          <div class="page-header">
+            <div class="page-title">
+              <p class="eyebrow">SẢN PHẨM ĐÃ TẠO</p>
+              <h1>Ứng dụng của tôi</h1>
+              <p>Mở nhanh, tùy chỉnh cửa sổ, đổi biểu tượng hoặc quản lý addon cho các ứng dụng đã cài.</p>
+            </div>
+            <div class="page-header-actions">
+              <label class="secondary import-records">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Nhập danh sách app cũ</span>
+                <input id="import-records-input" type="file" accept=".json,application/json" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="launch-toolbar">
+            <label class="search launch-search">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </span>
+              <input id="app-search" type="search" placeholder="Tìm ứng dụng theo tên" aria-label="Tìm ứng dụng theo tên" />
+            </label>
+            <div class="launch-toolbar-right">
+              <label class="launch-sort-label">
+                <span>Sắp xếp</span>
+                <select id="app-sort" aria-label="Sắp xếp ứng dụng">
+                  <option value="manual">Thủ công</option>
+                  <option value="name">Tên A–Z</option>
+                  <option value="recent">Mới nhất</option>
+                </select>
+              </label>
+              <span class="launch-hint" id="app-sort-hint">Kéo thả để sắp xếp</span>
+            </div>
+          </div>
+
+          <div id="built-apps" class="launch-grid"></div>
+          <p id="apps-empty" class="empty" hidden></p>
+          <nav id="app-pages" class="launch-pages" aria-label="Trang ứng dụng"></nav>
+        </section>
+
+        <section id="drafts-view" class="view" hidden>
+          <div class="page-title">
+            <p class="eyebrow">KHÔNG GIAN CỦA BẠN</p>
+            <h1>Bản nháp</h1>
+            <p>Các cấu hình bạn đã lưu cục bộ để chỉnh sửa hoặc tạo lại bất kỳ lúc nào.</p>
+          </div>
+          <div id="draft-list" class="draft-list"></div>
+          <p id="drafts-empty" class="empty" hidden>Chưa có bản nháp nào. Hãy chọn một ứng dụng để bắt đầu.</p>
+        </section>
+
+        <section id="addons-view" class="view" hidden>
+          <div class="page-title">
+            <p class="eyebrow">TIỆN ÍCH MỞ RỘNG</p>
+            <h1>Addon</h1>
+            <p>Quản lý addon dùng chung. Chỉ nhập addon bạn tin tưởng; addon có thể đọc và thay đổi dữ liệu trang.</p>
+          </div>
+          <div class="form-card">
+            <div class="addon-actions">
+              <button type="button" class="primary" id="scan-addons">Dò tìm trong máy</button>
+              <label class="secondary addon-file-button">
+                Chọn thư mục
+                <input id="library-files" type="file" webkitdirectory multiple hidden />
+              </label>
+              <label class="secondary addon-file-button">
+                Chọn file ZIP / CRX
+                <input id="library-archive" type="file" accept=".zip,.crx" hidden />
+              </label>
+            </div>
+            <p class="field-help">Chỉ dò Chrome, Edge và Brave trên Windows. Chọn addon để nhập; dữ liệu đăng nhập không được sao chép. Chỉ dùng ZIP/CRX tin cậy; chữ ký CRX chưa được xác minh.</p>
+            <div id="scan-results" class="addon-grid addon-scroll" aria-label="Kết quả dò addon" tabindex="0" hidden></div>
+          </div>
+          <section class="form-card addon-library-section">
+            <h2>Thư viện addon</h2>
+            <p>Các addon đã thêm để dùng khi tạo app.</p>
+            <div id="addon-library" class="addon-grid addon-scroll" aria-label="Thư viện addon" tabindex="0"></div>
+          </section>
+        </section>
+
+        <section id="profiles-view" class="view" hidden>
+          <div class="page-title">
+            <p class="eyebrow">BỘ NHỚ &amp; ĐĂNG NHẬP</p>
+            <h1>Dữ liệu ứng dụng</h1>
+            <p>Xem profile còn lưu trên máy. Dữ liệu của app đang dùng và profile chưa xác định không thể xóa ở đây.</p>
+          </div>
+          <div class="form-card">
+            <div class="profile-toolbar">
+              <button type="button" class="secondary" id="profiles-refresh">Làm mới danh sách</button>
+              <button type="button" class="secondary" id="profiles-select-all">Chọn tối đa 30 profile đã gỡ</button>
+              <button type="button" class="danger-soft profile-delete" id="profiles-delete" disabled>Xóa đã chọn</button>
+            </div>
+            <p class="field-help">Xóa profile sẽ xóa vĩnh viễn dữ liệu và thông tin đăng nhập. Chỉ chọn tối đa 30 profile mỗi lần.</p>
+            <p id="profiles-summary" class="profile-summary" aria-live="polite"></p>
+            <div id="profiles-list" class="profiles-list" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section id="editor-view" class="view" hidden>
+          <div class="editor-topbar">
+            <button id="back" class="back" type="button">← Quay lại</button>
+          </div>
+
+          <div class="editor-header">
+            <div class="page-title">
+              <p class="eyebrow">CẤU HÌNH ỨNG DỤNG</p>
+              <h1 id="editor-title">Tạo ứng dụng</h1>
+              <p>Thiết lập thông tin, biểu tượng và cửa sổ theo cách bạn muốn.</p>
+            </div>
+            <div class="create-actions">
+              <button type="button" class="primary" id="quick-create-app">Tạo app nhanh</button>
+              <button type="button" class="secondary" id="build-app">Tạo bộ cài</button>
+            </div>
+          </div>
+
+          <form id="editor" class="editor">
+            <div class="form-card build-panel" id="build-panel" hidden>
+              <div class="build-panel-head">
+                <div>
+                  <h2 id="build-status">Đang build</h2>
+                  <p id="build-description">Quá trình có thể mất vài phút, đặc biệt ở lần đầu.</p>
+                </div>
+                <button type="button" class="danger-soft" id="cancel-build" hidden>Hủy build</button>
+              </div>
+              <pre id="build-log" aria-live="polite"></pre>
+            </div>
+
+            <div class="form-card">
+              <h2>Thông tin cơ bản</h2>
+              <p>Tên, địa chỉ website và biểu tượng hiển thị trên Windows.</p>
+              <div class="fields">
+                <div class="two-col">
+                  <label>
+                    Tên ứng dụng
+                    <input name="name" required maxlength="100" placeholder="Ví dụ: YouTube" />
+                  </label>
+                  <label>
+                    Địa chỉ website
+                    <input name="url" type="url" required placeholder="https://example.com" />
+                  </label>
+                </div>
+
+                <div class="icon-field">
+                  <span>Biểu tượng</span>
+                  <div class="icon-picker">
+                    <span class="icon-preview" id="icon-preview">↗</span>
+                    <span class="icon-info">
+                      <strong id="icon-label">Tự động từ website</strong>
+                      <small id="icon-description">Tự lấy favicon hoặc dùng icon chữ cái nếu không tìm được.</small>
+                    </span>
+                    <div class="icon-picker-buttons">
+                      <button class="secondary" id="choose-icon" type="button" aria-pressed="false">Chọn từ máy</button>
+                      <button class="secondary" id="reset-icon" type="button" aria-pressed="true">Tự động</button>
+                    </div>
+                  </div>
+                  <input id="icon-file" type="file" accept=".png,.jpg,.jpeg,.webp,.ico,.svg" hidden />
+                  <input name="icon" type="url" placeholder="Hoặc nhập URL biểu tượng" aria-label="URL biểu tượng tùy chỉnh" />
+                  <small class="field-help">Để trống để tự tìm icon. PNG, JPG, WEBP, ICO hoặc SVG; tối đa 1 MB.</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h2>Cửa sổ</h2>
+              <p>Chọn kích thước mặc định và hành vi cơ bản khi ứng dụng mở.</p>
+              <div class="size-fields">
+                <label>Chiều rộng<input name="width" type="number" min="1" max="10000" required /></label>
+                <label>Chiều cao<input name="height" type="number" min="1" max="10000" required /></label>
+              </div>
+              <div class="toggles-group">
+                <label class="toggle">
+                  <span><strong>Luôn ở trên cùng</strong><small>Giữ cửa sổ phía trên các ứng dụng khác.</small></span>
+                  <input class="switch" name="alwaysOnTop" type="checkbox" />
+                </label>
+                <label class="toggle">
+                  <span><strong>Chế độ riêng tư</strong><small>Không lưu cookie và phiên đăng nhập.</small></span>
+                  <input class="switch" name="incognito" type="checkbox" />
+                </label>
+                <label class="toggle">
+                  <span><strong>Tìm trong trang</strong><small>Bật tìm kiếm bằng Ctrl+F.</small></span>
+                  <input class="switch" name="enableFind" type="checkbox" />
+                </label>
+              </div>
+            </div>
+
+            <details class="form-card advanced" id="advanced-settings">
+              <summary>
+                <span>
+                  <strong>Cài đặt nâng cao</strong>
+                  <small>Khởi động, khay hệ thống, điều hướng, mã tùy chỉnh và addon</small>
+                </span>
+              </summary>
+              <div class="advanced-content">
+                <p id="quick-unsupported-warning" class="quick-unsupported-warning" role="alert" hidden></p>
+                <div class="size-fields three-col">
+                  <label>Độ rộng tối thiểu<input name="minWidth" type="number" min="0" placeholder="0" /></label>
+                  <label>Độ cao tối thiểu<input name="minHeight" type="number" min="0" placeholder="0" /></label>
+                  <label>Thu phóng ban đầu (%)<input name="zoom" type="number" min="50" max="200" step="1" placeholder="100" /></label>
+                </div>
+                <div class="advanced-toggles toggles-group"></div>
+                <div class="fields advanced-fields">
+                  <div class="two-col">
+                    <label>Phím tắt toàn hệ thống<input name="activationShortcut" placeholder="Alt+Space" /></label>
+                    <label>Proxy<input name="proxyUrl" placeholder="http://127.0.0.1:7890" /></label>
+                  </div>
+                  <label>User agent<input name="userAgent" placeholder="Mặc định của ứng dụng" /></label>
+                  <div class="two-col">
+                    <label>Biểu thức URL nội bộ<input name="internalUrlRegex" placeholder="Regex cho các liên kết mở trong app" /></label>
+                    <label>Tên miền an toàn<input name="safeDomain" placeholder="example.com, login.example.com" /></label>
+                  </div>
+                </div>
+                <div class="fields advanced-fields">
+                  <label>CSS tùy chỉnh<textarea id="inject-css" rows="4" placeholder="/* CSS được chèn vào trang */"></textarea></label>
+                  <label>JavaScript tùy chỉnh<textarea id="inject-js" rows="4" placeholder="// JavaScript được chèn vào trang"></textarea></label>
+                  <small class="field-help">Khi xuất cấu hình, các đoạn mã sẽ được tải thành tệp riêng. Chỉ dùng mã bạn tin tưởng.</small>
+                </div>
+                <div class="fields advanced-fields">
+                  <label class="toggle">
+                    <span><strong>Sử dụng addon</strong><small>Chọn từ thư viện hoặc thêm riêng cho app này.</small></span>
+                    <input class="switch" id="use-addons" type="checkbox" />
+                  </label>
+                  <div id="addon-options" class="addon-options" hidden>
+                    <div id="addon-choices" class="addon-choice-list" role="group" aria-label="Chọn addon từ thư viện" tabindex="0"></div>
+                    <div class="two-col">
+                      <label>Thư mục addon riêng cho app này<input id="extension-files" type="file" webkitdirectory multiple /></label>
+                      <label>Hoặc file addon ZIP / CRX riêng<input id="extension-archive" type="file" accept=".zip,.crx" /></label>
+                    </div>
+                    <div id="private-addon-status" aria-live="polite"></div>
+                    <small class="field-help">Chọn addon tin cậy dạng ZIP, CRX hoặc thư mục có manifest.json. Addon có thể đọc và thay đổi dữ liệu trang; chữ ký CRX chưa được xác minh. Tối đa 8 MB; chỉ hỗ trợ tạo app nhanh trên Windows.</small>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="actions">
+              <button type="button" class="secondary" id="check-env">Kiểm tra môi trường</button>
+              <button type="button" class="secondary" id="export">Tải cấu hình</button>
+              <button type="submit" class="primary">Lưu bản nháp</button>
+            </div>
+          </form>
+        </section>
       </main>
     </div>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
     <script type="module" src="./main.js"></script>
   </body>
 </html>

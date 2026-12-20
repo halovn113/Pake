@@ -161,13 +161,43 @@ Object.assign(english, {
   "Đường dẫn tiện ích không an toàn.": "Unsafe add-on path.",
   "Định danh ứng dụng không khớp.": "The app identity does not match.",
   "Định danh ứng dụng không khớp; không thể cập nhật.": "The app identity does not match; cannot update.",
-  "Phiên bản này từng gây màn hình đen khi thử với YouTube trên WebAppEz.": "This version previously caused a black screen when tested with YouTube in WebAppEz.",
+  "Phiên bản này đã gây màn hình đen khi thử riêng với YouTube trên WebAppEz.": "This version caused a black screen when tested on its own with YouTube in WebAppEz.",
   "Addon cần kết nối phần mềm bên ngoài; kết nối này có thể không hoạt động trong WebView2.": "This add-on requires an external application; the connection may not work in WebView2.",
   "Chưa kiểm tra hoạt động; đọc manifest không bảo đảm addon tương thích.": "Not tested; reading the manifest does not guarantee compatibility.",
   "Không đọc được thông tin tương thích.": "Could not read compatibility information."
 });
 Object.assign(english, { 'Tạo app nhanh chưa hỗ trợ các mục sau:': 'Quick app creation does not support:', 'Hãy tắt các mục này để tạo nhanh, hoặc dùng Tạo bộ cài.': 'Turn these options off for quick creation, or build an installer.', 'Chưa hỗ trợ khi tạo app nhanh.': 'Not supported when creating a quick app.' });
 Object.assign(english, { 'Hãy bật Biểu tượng khay hệ thống khi dùng Ẩn khi đóng hoặc Khởi động thu nhỏ vào khay.': 'Enable the system tray icon when using Hide on close or Start in tray.' });
+Object.assign(english, { 'Addon thay thế trang trình duyệt; trang nội bộ như tab mới có thể không hoạt động trong app.': 'This add-on replaces browser pages; internal pages such as new tabs may not work in the app.', 'Addon cần giao diện hoặc cài đặt của trình duyệt; một số chức năng có thể không hoạt động trong app.': 'This add-on relies on browser UI or settings; some features may not work in the app.' });
+Object.assign(english, { 'Chỉ chọn addon này': 'Select only this add-on', 'Bỏ chọn tất cả': 'Deselect all', 'Chọn một addon để thử riêng, sau đó bấm Lưu và mở lại app. Lựa chọn không tự lưu.': 'Select one add-on to test it separately, then save and reopen the app. Your selection is not saved automatically.' });
+Object.assign(english, { 'Nhập danh sách app cũ': 'Import previous app list', 'Danh sách quá lớn (tối đa 2 MB).': 'The list is too large (maximum 2 MB).', 'File danh sách không phải JSON hợp lệ.': 'The list is not valid JSON.' });
+Object.assign(english, {
+  'Sẵn sàng tạo app': 'Ready to create apps',
+  'Chưa có runtime template': 'Runtime template missing',
+  'Đổi giao diện sáng/tối': 'Toggle light/dark theme',
+  'Chọn một trang web phổ biến bên dưới hoặc dán địa chỉ bất kỳ để tạo ứng dụng desktop trong vài giây.': 'Pick a popular site below or paste any URL to create a desktop app in seconds.',
+  'Dán địa chỉ website, ví dụ youtube.com hoặc https://example.com': 'Paste a website URL, e.g. youtube.com or https://example.com',
+  'Mở nhanh, tùy chỉnh cửa sổ, đổi biểu tượng hoặc quản lý addon cho các ứng dụng đã cài.': 'Quickly launch, customize windows, change icons, or manage add-ons for installed apps.',
+  'Các cấu hình bạn đã lưu cục bộ để chỉnh sửa hoặc tạo lại bất kỳ lúc nào.': 'Configurations saved locally so you can edit or rebuild them anytime.',
+  'TIỆN ÍCH MỞ RỘNG': 'EXTENSIONS',
+  'BỘ NHỚ & ĐĂNG NHẬP': 'STORAGE & SIGN-IN',
+  'Thiết lập thông tin, biểu tượng và cửa sổ theo cách bạn muốn.': 'Customize the name, icon, and window settings the way you like.',
+  'Tên, địa chỉ website và biểu tượng hiển thị trên Windows.': 'App name, website URL, and icon shown on Windows.',
+  'Chọn kích thước mặc định và hành vi cơ bản khi ứng dụng mở.': 'Choose default window dimensions and startup behavior.',
+  'Khởi động, khay hệ thống, điều hướng, mã tùy chỉnh và addon': 'Startup, system tray, navigation, custom code, and add-ons',
+  'Biến những trang web yêu thích thành ứng dụng desktop gọn nhẹ của riêng bạn.': 'Turn your favorite websites into lightweight desktop apps of your own.',
+  'Ví dụ: YouTube': 'e.g. YouTube',
+  'Xác nhận': 'Confirm',
+  'Đóng': 'Close',
+  'Thông tin ứng dụng': 'App details',
+  'Tên': 'Name',
+  'Đường dẫn': 'Path',
+  'Đổi địa chỉ website': 'Change website URL',
+  'Địa chỉ website mới': 'New website URL',
+  'Đóng ứng dụng trước khi lưu. Website khác có thể yêu cầu đăng nhập lại.': 'Close the app before saving. A different website may require signing in again.',
+  'Chọn file ảnh mới hoặc để trống để tự lấy icon của website.': 'Choose a new image file or leave empty to fetch the website icon automatically.',
+  'Đã mở ứng dụng.': 'App launched.',
+});
 export function translateMessage(value) {
   if (localStorage.getItem('webappmaker-language') !== 'en' || typeof value !== 'string') return value;
   if (english[value]) return english[value];
@@ -184,12 +214,15 @@ export function translateMessage(value) {
   for (const [pattern, replacement] of patterns) if (pattern.test(value)) return value.replace(pattern, replacement);
   return value;
 }
-const select = document.createElement('select');
-select.setAttribute('aria-label', 'Language / Ngôn ngữ');
-select.className = 'language-select';
-select.innerHTML = '<option value="vi">Tiếng Việt</option><option value="en">English</option>';
+let select = document.querySelector('#language-select');
+if (!select) {
+  select = document.createElement('select');
+  select.setAttribute('aria-label', 'Language / Ngôn ngữ');
+  select.className = 'language-select';
+  select.innerHTML = '<option value="vi">Tiếng Việt</option><option value="en">English</option>';
+  document.querySelector('.topbar').append(select);
+}
 select.value = localStorage.getItem('webappmaker-language') || 'vi';
-document.querySelector('.topbar').append(select);
 select.onchange = () => { localStorage.setItem('webappmaker-language', select.value); location.reload(); };
 if (select.value === 'en') {
   document.documentElement.lang = 'en';

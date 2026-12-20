@@ -14,6 +14,16 @@ export async function findManifestIcon(folder, manifest) {
     try { const info = await lstat(target); if (!info.isFile() || info.isSymbolicLink() || info.size > 65536 || (await realpath(target)).toLowerCase() !== target.toLowerCase()) continue; return `data:${mime};base64,${(await readFile(target)).toString('base64')}`; } catch { /* Icon is optional. */ }
   }
 }
+async function displayName(folder, manifest, fallback) {
+  if (!/^__MSG_[a-zA-Z0-9_]+__$/.test(manifest.name)) return manifest.name;
+  const key = manifest.name.slice(6, -2).toLowerCase();
+  for (const locale of [manifest.default_locale, 'en']) {
+    if (typeof locale !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(locale)) continue;
+    const file = path.join(folder, '_locales', locale, 'messages.json');
+    try { const info = await lstat(file); if (!info.isFile() || info.isSymbolicLink() || info.size > 500000 || (await realpath(file)).toLowerCase() !== file.toLowerCase()) continue; const messages = JSON.parse(await readFile(file, 'utf8')); const match = Object.entries(messages).find(([entry]) => entry.toLowerCase() === key); if (typeof match?.[1]?.message === 'string') return match[1].message; } catch { /* Keep a stable fallback for unreadable locales. */ }
+  }
+  return fallback;
+}
 export async function discoverExtensions(localAppData) {
   if (!localAppData) return [];
   try { localAppData = await realpath(localAppData); } catch (error) { if (error.code === 'ENOENT') return []; throw error; }
@@ -28,7 +38,7 @@ export async function discoverExtensions(localAppData) {
         const versions = (await directories(parent)).filter((v) => /^[0-9][0-9._-]*$/.test(v)).sort((a,b) => b.localeCompare(a, 'en', { numeric: true }));
         for (const version of versions.slice(0, 1)) {
           const folder = path.join(parent, version);
-          try { await regularDirectory(folder); const manifestFile = path.join(folder, 'manifest.json'); const m = await lstat(manifestFile); if (!m.isFile() || m.isSymbolicLink() || m.size > 128000) continue; const manifest = JSON.parse(await readFile(manifestFile, 'utf8')); if (typeof manifest.name !== 'string' || ![2,3].includes(manifest.manifest_version)) continue; results.push({ token: randomUUID(), browser, profile, name: manifest.name.startsWith('__MSG_') ? extensionId : manifest.name, version: String(manifest.version || version), icon: await findManifestIcon(folder, manifest), compatibility: assessAddon(manifest, manifest.name), folder }); } catch { /* An unreadable or invalid extension is not imported. */ }
+          try { await regularDirectory(folder); const manifestFile = path.join(folder, 'manifest.json'); const m = await lstat(manifestFile); if (!m.isFile() || m.isSymbolicLink() || m.size > 128000) continue; const manifest = JSON.parse(await readFile(manifestFile, 'utf8')); if (typeof manifest.name !== 'string' || ![2,3].includes(manifest.manifest_version)) continue; const name = await displayName(folder, manifest, extensionId); results.push({ token: randomUUID(), browser, profile, name, version: String(manifest.version || version), icon: await findManifestIcon(folder, manifest), compatibility: assessAddon(manifest, name), folder }); } catch { /* An unreadable or invalid extension is not imported. */ }
           if (results.length >= 1000) return results;
         }
       }

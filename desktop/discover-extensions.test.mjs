@@ -16,3 +16,15 @@ test('discovers selected browser extension manifests and copies only extension f
     await writeUnpackedExtension(path.join(root, 'destination'), extension, 'addon-test');
   } finally { if (!path.resolve(root).startsWith(path.resolve(os.tmpdir()) + path.sep) || !path.basename(root).startsWith('webappmaker-discover-')) throw new Error('Unsafe cleanup'); await rm(root, { recursive: true, force: true }); }
 });
+
+test('detects a localized known-risk add-on when scanning the browser', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'webappmaker-discover-'));
+  try {
+    const folder = path.join(root, 'Google', 'Chrome', 'User Data', 'Default', 'Extensions', 'b'.repeat(32), '6.42.64');
+    await mkdir(path.join(folder, '_locales', 'en'), { recursive: true });
+    await writeFile(path.join(folder, 'manifest.json'), JSON.stringify({ manifest_version: 3, name: '__MSG_name__', default_locale: 'en', version: '6.42.64' }));
+    await writeFile(path.join(folder, '_locales', 'en', 'messages.json'), JSON.stringify({ name: { message: 'IDM Integration Module' } }));
+    const found = await discoverExtensions(root);
+    assert.equal(found[0].name, 'IDM Integration Module'); assert.equal(found[0].compatibility.status, 'risk');
+  } finally { if (!path.resolve(root).startsWith(path.resolve(os.tmpdir()) + path.sep) || !path.basename(root).startsWith('webappmaker-discover-')) throw new Error('Unsafe cleanup'); await rm(root, { recursive: true, force: true }); }
+});

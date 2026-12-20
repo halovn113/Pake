@@ -9,6 +9,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File desktop/build-uninstaller.ps
 node desktop/server.mjs
 ```
 
+To package WebAppEz as an independent standalone Tauri desktop application (`WebAppEz.exe`) with its bundled Node.js runtime, gallery, prebuilt `pake.exe`, and graphical uninstaller:
+
+```sh
+node desktop/package-tauri.mjs
+```
+
+The standalone app is staged to `desktop/dist-tauri/WebAppEz/WebAppEz.exe` and stores its user data under `%LOCALAPPDATA%\WebAppEz\data` by default (overridable with `WEBAPPMAKER_DATA_ROOT`).
+
 Open http://127.0.0.1:4175. Stop the server with Ctrl+C. Exported configurations can be used with `pake --config pake-config.json`; this still requires the CLI build toolchain described in the main documentation.
 
 Without an explicit icon, the CLI attempts to find one when it builds. The preview uses the site's `/favicon.ico` when available; this can differ from the icon the CLI ultimately selects. You can also enter an icon URL or choose a local image (up to 1 MB). Local icons are stored in browser drafts. When exporting a config with a local icon, allow both downloads, put the icon and JSON file together, and run `pake --config pake-config.json` from that directory. The icon filename in the JSON must match the downloaded file; browser renaming can require adjusting it.
@@ -28,3 +36,5 @@ The currently pinned Tauri 2.10.2 / Wry 0.54.2 exposes Windows `browser_extensio
 To import ZIP/CRX archives, install the local archive reader with `npm install --prefix desktop/archive-deps.local --no-save --no-package-lock yauzl@3.2.0`. Archive contents are limited and validated before use; CRX signatures are not verified. Only import extensions from trusted sources.
 
 The App data view lists retained WebAppEz profiles. Only uniquely recorded profiles whose app installation, registry entry and running process can be verified absent are selectable for permanent deletion. Unknown or installed profiles remain protected. The displayed size is an estimate; a profile containing links or inaccessible files may show an unknown size and cannot be deleted. Deletion is confirmed in the interface and checked again immediately before removal.
+
+For migration between manager data directories on the same Windows account, My apps can import a previous `desktop/builds.local/apps.json`. It adds valid quick-app records without replacing existing IDs or modifying executables and sign-in profiles. It does not import browser drafts, add-on library entries, or app files, and it only accepts app paths under the current account’s existing WebAppMaker apps directory.

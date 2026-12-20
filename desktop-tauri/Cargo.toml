@@ -1,0 +1,25 @@
+[package]
+name = "webappez-desktop"
+version = "0.1.0"
+description = "WebAppEz standalone desktop manager"
+authors = ["WebAppEz"]
+license = "GPL-3.0-or-later"
+edition = "2021"
+rust-version = "1.85.0"
+
+[[bin]]
+name = "WebAppEz"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.5.5", features = [] }
+
+[dependencies]
+tauri = { version = "2.10.2", features = ["image-ico", "image-png"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = "thin"
+opt-level = "z"
+strip = true
